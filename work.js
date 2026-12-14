@@ -20,7 +20,7 @@ const allWorks=[
 const playIcon='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3 21 12 6 21Z"/></svg>';
 const pauseIcon='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>';
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const path=n=>window.gallery[n]||'assets/'+n;
+const path=n=>window.gallery[n]||(bundleMap[n]&&window.gallery[n.replace('.jpg','-tn.jpg')])||'assets/'+n;
 const img=(n,alt='',lazy=true)=>'<img '+(lazy?'loading="lazy" ':'')+'src="'+path(n)+'" alt="'+alt+'">';
 const viewer=$('#viewer'),ins=$('#inside'),loop=$('#loop'),feature=$('#feature');
 let hero=0,doMotion=!reduce && !navigator.connection?.saveData,active=null,frame=0,playingHero=true,until=0,raf,visibleList=allWorks;
@@ -38,14 +38,14 @@ getWork('nanjing').title='金陵食趣';getWork('nanjing').type='南京小吃文
 Object.assign(getWork('beta'),{en:'EVERYDAY|BETA',cover:v(465),time:'角色 IP'});
 Object.assign(getWork('nanjing'),{en:'TASTE OF|NANJING',cover:g('image1.png'),time:'毕业设计'});
 allWorks.push({id:'bay',title:'湾区经纬',type:'信息可视化',credit:'广州塔 · 港珠澳大桥',group:'视觉设计',text:'用两张展板讲两种尺度。广州塔一张从垂直高度切入，把观景平台和城市天际线连起来。港珠澳大桥一张沿着跨海路线展开，把桥、岛、隧道的关系拆开，让读者跟着路线理解结构。',frames:[g('tower.jpg'),g('bridge.jpg')],captions:['塔映羊城','跨海连城']});
-allWorks.push({id:'home',title:'宠爱有方 · 一平方米',type:'宠物家居品牌',credit:'品牌架构 · 包装 · 传播',group:'品牌文创',tile:'books/pet-9.jpg',frames:[1,9,10,11,12,13].map(n=>'books/pet-'+n+'.jpg'),captions:['品牌概念','产品包装','宠物窝垫','应用系统','主视觉','推广方案'],text:'我把「宠爱有方」的宠物生活理念延伸到家居子品牌「一平方米」。从开放方框里的猫狗侧影到窝垫包装，着重表现人与宠物共享的生活空间。图中为品牌策划与设计提案。'});
+allWorks.push({id:'home',title:'宠爱有方 · 一平方米',type:'宠物家居品牌',credit:'品牌架构 · 包装 · 传播',group:'品牌文创',tile:'books/pet-1.jpg',frames:[1,9,10,11,12,13].map(n=>'books/pet-'+n+'.jpg'),captions:['品牌概念','产品包装','宠物窝垫','应用系统','主视觉','推广方案'],text:'我把「宠爱有方」的宠物生活理念延伸到家居子品牌「一平方米」。从开放方框里的猫狗侧影到窝垫包装，着重表现人与宠物共享的生活空间。图中为品牌策划与设计提案。'});
 books.push(['pet','宠爱有方 · 一平方米','宠物家居品牌策划','home','品牌封面|市场与用户|品牌定位|命名与故事|双品牌关系|标志规范|色彩与字体|辅助图形|产品包装|窝垫包装|应用系统|品牌海报|推广方案|社交平台传播|品牌展望',1,'books/pet-1.jpg']);caseMap.home=[4,0];
 const highlights=['pop','beta','zero','nanjing'].map(getWork);
 const collections=books.map(([k,title,credit,back,names,start,tile])=>{
  const captions=names.split('|');return {id:'book-'+k,title,credit,back,tile,type:'项目手册',book:true,captions,text:'',frames:captions.map((_,i)=>'books/'+k+'-'+(i+start)+'.jpg')};
 });
 const findItem=id=>getWork(id)||collections.find(w=>w.id===id);
-const thumbOf=(w,j)=>w.book?w.frames[j].replace('.jpg','-tn.jpg'):w.frames[j];
+const thumbOf=(w,j)=>(w.book||w.id==='home')?w.frames[j].replace('.jpg','-tn.jpg'):w.frames[j];
 const detailsToggle='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 4v16"/></g></svg>';
 $('#shelf').innerHTML=collections.map(b=>'<button class="volume"><span class="jacket">'+img(b.tile,'')+'</span><span class="spine"><strong>'+b.title+'</strong><small>'+b.credit+'</small></span><span class="pages">'+b.frames.length+' 页</span>'+detailsToggle+'</button>').join('');
 all('.volume').forEach((e,i)=>e.onclick=()=>{collections[i].back=books[i][3];openWork(collections[i])});
@@ -126,8 +126,8 @@ function selectFrame(j,seek=false){
  if(vid&&seek){vid.currentTime=w.shots[frame];vid.play().catch(()=>{})}
  if(!vid){
    const pic=$('#picture');const filename=w.frames[frame];
-  if(w.book&&bundleMap[filename]&&!window.gallery[filename]){
-    pic.src=path(thumbOf(w,frame));
+  if(bundleMap[filename]&&!window.gallery[filename]){
+    pic.src=path(filename.replace('.jpg','-tn.jpg'));
     loadGroup(bundleMap[filename]).then(()=>{if(pic.isConnected&&w===active&&w.frames[frame]===filename)pic.src=path(filename)}).catch(()=>{$('#caption').textContent='此页加载失败，请重新打开'});
   }else pic.src=path(filename);pic.alt=w.captions[frame];$('.screen').classList.remove('zoom');$('.screen').scrollTop=0;$('.screen').scrollLeft=0;
    $('#enlarge').textContent='放大';$('#caption').textContent=w.captions[frame]+'  ·  '+(frame+1)+' / '+w.frames.length
