@@ -3,11 +3,27 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#090a0c">
-<title>武一凡 YIFAN WU — 视觉设计、AI 影像与交互</title>
-<meta name="description" content="武一凡的综合作品集。探索品牌文创、AI 影像、交互原型和视觉实验，翻阅项目手册。">
+<title>武一凡 YIFAN WU — 视觉设计、AI 影像、交互与电商</title>
+<meta name="description" content="武一凡的综合作品集。探索电商经营、品牌文创、AI 影像、交互原型和视觉实验，翻阅项目手册。">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="base.css"><script>window.gallery={}</script><script src="gallery-0.js" defer></script><script src="work.js" defer></script>
-</head>
+<link rel="stylesheet" href="base.css"><script>window.gallery={}</script><script src="gallery-0.js" defer></script><script src="work.js?shops=1" defer></script>
+<style>
+.grid .card[data-id="taobao"] .art,.grid .card[data-id="pdd"] .art{aspect-ratio:1.5!important}
+.filters{flex-wrap:wrap}
+.grid.all .card:nth-child(3),.grid.all .card:nth-child(4){grid-column:span 3}
+.commerce .screen:not(.zoom){container-type:inline-size}
+.commerce .screen:not(.zoom)[data-view=left]>img,.commerce .screen:not(.zoom)[data-view=right]>img{width:min(100%,40.5svh);height:min(133.33cqw,54svh);object-fit:cover;object-position:left}
+.commerce .screen:not(.zoom)[data-view=right]>img{object-position:right}
+.commerce .screen.zoom>img{max-width:none}
+.commerce .chapter:not(:first-child) img{object-fit:cover;width:48px;margin-inline:auto;height:64px}
+.aiLabel{font-size:.8rem;color:#bcc1ca;margin:0 0 18px}
+.commerce .notes{margin-bottom:8px}
+.commerce .progressline{flex-wrap:wrap;gap:10px}
+.commerce .chapter{flex:1;min-width:0}
+.commerce .chapter:first-child img{height:64px;object-fit:contain}
+.commerce .screen[data-view=both]:not(.zoom)>img{height:min(66.667cqw,54svh)}
+@media(max-width:720px){.grid.all .card:nth-child(3),.grid.all .card:nth-child(4){grid-column:span 1}.commerce .chapter{font-size:.8rem}.commerce .progressline{font-size:.9rem}.filters{gap:2px 14px}}
+</style></head>
 <body>
 <a class="skip" href="#works">直接看作品</a>
 <header id="top">
@@ -34,15 +50,15 @@
 </section>
 <section id="works">
 <div class="section-head"><h2>作品索引<span lang="en">PORTFOLIO</span></h2>
-<div class="filters" role="group" aria-label="按类型筛选"><button aria-pressed="true">全部</button><button aria-pressed="false">品牌文创</button><button aria-pressed="false">影像</button><button aria-pressed="false">视觉设计</button><button aria-pressed="false">交互</button></div></div>
+<div class="filters" role="group" aria-label="按类型筛选"><button aria-pressed="true">全部</button><button aria-pressed="false">电商</button><button aria-pressed="false">品牌文创</button><button aria-pressed="false">影像</button><button aria-pressed="false">视觉设计</button><button aria-pressed="false">交互</button></div></div>
 <div class="grid"></div>
 </section>
 <section id="books"><div class="section-head"><h2>项目手册<span>PROCESS BOOKS</span></h2></div><div id="shelf"></div></section>
 <section id="about">
 <div><span class="mono">ABOUT ME</span><h2>武一凡 <span>YIFAN WU</span></h2></div>
 <div class="bio"><p>我在南京读视觉传达设计。做气泡水广告时，我从开罐的一声脆响开始想象整座橙色城市。做南京小吃文创时，我先观察小吃被端上桌的样子，再把蒸笼和碗变成角色的一部分。</p>
-<p>我用 Figma 设计交互原型，用剪映制作短片，也用 AI 探索不同的分镜和视觉风格。在南京网眼，我参与了约七部海外短剧的画面转绘。另外，我做过宠物短视频账号、饰品内容和电商店铺运营。</p>
-<dl><dt>教育</dt><dd>南京审计大学金审学院 · 视觉传达设计本科<br>预计 2027 年 6 月毕业</dd><dt>方向</dt><dd>视觉设计、AI 内容制作与新媒体运营</dd><dt>城市</dt><dd>南京、杭州、上海</dd></dl></div>
+<p>我用 Figma 设计交互原型，用剪映制作短片，也用 AI 探索不同的分镜和视觉风格。在南京网眼，我参与了约七部海外短剧的画面转绘。我也做过宠物短视频和饰品内容。</p><p>我独立经营过淘宝女装店和拼多多宠物用品店，从选品、制作商品页面到跟进发货和售后，都由我自己负责。</p>
+<dl><dt>教育</dt><dd>南京审计大学金审学院 · 视觉传达设计本科<br>预计 2027 年 6 月毕业</dd><dt>方向</dt><dd>视觉设计、AI 内容制作、电商与新媒体运营</dd><dt>城市</dt><dd>南京、杭州、上海</dd></dl></div>
 </section>
 </main>
 <footer><span class="mono">© 2026 YIFAN WU</span><a href="catalog.html">轻量图册</a><a href="#top">回到顶部</a></footer>

@@ -49,7 +49,17 @@ const thumbOf=(w,j)=>(w.book||w.id==='home')?w.frames[j].replace('.jpg','-tn.jpg
 const detailsToggle='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 4v16"/></g></svg>';
 $('#shelf').innerHTML=collections.map(b=>'<button class="volume"><span class="jacket">'+img(b.tile,'')+'</span><span class="spine"><strong>'+b.title+'</strong><small>'+b.credit+'</small></span><span class="pages">'+b.frames.length+' 页</span>'+detailsToggle+'</button>').join('');
 all('.volume').forEach((e,i)=>e.onclick=()=>{collections[i].back=books[i][3];openWork(collections[i])});
-const cardOrder=['pop','nanjing','zero','beta','care','home','mood','bay','pastry','midnight','paw'];
+const shopCases=[
+ {id:'taobao',title:'淘宝店铺',type:'女装 · 独立经营',group:'电商',credit:'选款 / 商品主图 / 详情页 / 发货',text:'我独立开设淘宝店，从挑选款式、制作主图与详情页，到联系供应商、跟进发货，都由我负责。以这套通勤装为例，先用全身照交代裙长和腰线，再把领口、纽扣和面料放大给顾客看。',captions:['通勤女装','上身比例','领口与面料'],copy:['一套搭配，两种看法','先看短上衣与半裙的比例，再看腰带落在什么位置。','把方领、袖褶和纽扣放在同一张图里，方便比较细节。']},
+ {id:'pdd',title:'拼多多店铺',type:'宠物用品 · 独立经营',group:'电商',credit:'选品 / 上架 / 供应商沟通 / 售后',text:'我独立经营拼多多店铺，负责宠物用品选品、整理商品信息、上架和售后。以智能猫砂盆和饮水机为例，买家关心的细节不同。前者需要看清入口和占地，后者更适合用猫喝水的近景展示。',captions:['宠物用品','智能猫砂盆','智能饮水机'],copy:['从猫的视角看两件日用品','让猫坐在旁边，直观看出入口的相对大小和踏板位置。','用近景呈现水流落点、接水盘与猫低头饮水的姿势。']}
+];
+shopCases.forEach(w=>{w.tile=w.id+'.jpg';w.frames=w.captions.map(()=>w.tile);allWorks.push(w)});
+function shopView(w,j){
+ const focus=['both','left','right'][j],scene=$('.screen');
+ scene.dataset.view=focus;
+ $('#caption').textContent=w.copy[j];
+}
+const cardOrder=['taobao','pdd','pop','nanjing','zero','beta','care','home','mood','bay','pastry','midnight','paw'];
 allWorks.sort((a,b)=>cardOrder.indexOf(a.id)-cardOrder.indexOf(b.id));
 function quickLink(w){
  let ref=caseMap[w.id];
@@ -107,7 +117,8 @@ function render(filter){
  }).join('');
  all('.card').forEach((c,i)=>{
    const w=visibleList[i];c.onclick=()=>openWork(w,true);
-   const mov=c.querySelector('video');
+   if(w.group==='电商')c.querySelector('.art').insertAdjacentHTML('beforeend','<span class="time">AI 场景示意</span>');
+  const mov=c.querySelector('video');
    if(mov&&!reduce&&matchMedia('(hover:hover)').matches){
      c.onmouseenter=()=>{if(!mov.getAttribute('src'))mov.src=path(w.preview);mov.muted=true;mov.play().catch(()=>{})};
      mov.onplaying=()=>mov.classList.add('visible');
@@ -132,6 +143,7 @@ function selectFrame(j,seek=false){
   }else pic.src=path(filename);pic.alt=w.captions[frame];$('.screen').classList.remove('zoom');$('.screen').scrollTop=0;$('.screen').scrollLeft=0;
    $('#enlarge').textContent='放大';$('#caption').textContent=w.captions[frame]+'  ·  '+(frame+1)+' / '+w.frames.length
  }
+ if(w.group==='电商')shopView(w,frame);
  const tiles=all('.chapter');tiles.forEach((el,i)=>el.setAttribute('aria-pressed',i===frame));
  if(tiles.length){let r=tiles[frame],row=$('.chapters'),b=r.getBoundingClientRect(),c=row.getBoundingClientRect();if(b.left<c.left||b.right>c.right)row.scrollLeft+=b.left-c.left-8}
 }
@@ -145,6 +157,11 @@ function openWork(w,auto=false,route=true){
  const multi=w.captions.length>1;
  $('#indicator').textContent='YIFAN WU  /  '+w.type+(movie?'  /  '+w.time:'');
  ins.innerHTML='<div class="screen '+(w.mix?'portrait':'')+'">'+mode+'</div><div class="detail-head"><h2 id="worktitle">'+w.title+'</h2><small>'+w.credit+'</small></div><p class="notes">'+w.text+'</p><div class="progressline"><span id="caption">'+(movie?'选取镜头，跳转播放':'')+'</span>'+(multi?'<div class="switches"><button id="prev">上一'+(movie?'镜':'张')+'</button><button id="next">下一'+(movie?'镜':'张')+'</button></div>':'')+'</div>'+(multi?'<div class="chapters">'+list+'</div>':'')+'<button class="next">下一件作品 · '+allWorks[(allWorks.indexOf(w)+1)%allWorks.length].title+'</button>';
+ viewer.classList.toggle("commerce",w.group==='电商');
+ if(w.group==='电商'){
+   $('.notes').insertAdjacentHTML('afterend','<div class="aiLabel">选品展示 · AI 场景示意，非原店截图</div>');
+   all('.chapter').forEach((b,i)=>b.querySelector('img').style.objectPosition=['center','left','right'][i]);
+ }
  const more=quickLink(w)+(movie?'<a class="raw" href="'+path(w.video)+'" target="_blank" rel="noopener">单独打开视频</a>':'');
  if(more) $('.next').insertAdjacentHTML('beforebegin',more);
  if($('.readcase'))$('.readcase').onclick=()=>{if(w.book){openWork(getWork(w.back));return}const [i,j]=caseMap[w.id];collections[i].back=w.id;openWork(collections[i]);selectFrame(j)};
